@@ -1,4 +1,9 @@
 
+/* Bengali digits only (০-৯): Baloo Da 2, whose ১ is full and clearly readable.
+   unicode-range limits this face to digits, so all letters keep the approved fonts. */
+@font-face{font-family:"BnDigits";font-weight:400 600;font-display:swap;size-adjust:112%;unicode-range:U+09E6-09EF;src:url(data:font/woff2;base64,d09GMgABAAAAAAdYAA8AAAAADCwAAAb9AAGzMwAAAAAAAAAAAAAAAAAAAAAAAAAAG4FsHDYGYD9TVEFUKgA0EQgKjQSKdAE2AiQDMAsaAAQgBYNQByAMBxv8CaOijG9WAf5iEZ3jtS4NiLrSRCUZSM8qW17b4NzvfnSnfh63/Z+7AQ82bRDfLDqH0QMxwMRZSdnN/40vUn9UBA/BvXt3/7eM8ygLfGp54AkkEgcWtzmNonUNKMABsNnt4wuPbHPESEhdTP+EqNy3X6u7J0AU72KJ0Hg0SqaU/33mBrP9i5lF4l0kREJckidCEk/iqZEJMeLPfWzpHVuliwE+AP2o3+4MEABCsUaccZUvAKplcCIM1HIibEOtB+YmQIUDvihW65EI9o8CeiFpFZxBDiQBQC0vhwAfkhholO07V8DAplZ+W9qoU8QGjBAakZE9sswx1ThwCbmEe+wev47Qh8AIdCQIcS6EBAgkZcmFEdh8YuTqQwrYBldqv0k2Dj/lV/gV0YpVTMXJTqwduADbyokAdQehKdhCiBVFjvRMAlXwwOCzwfet99+bAUYd5kemoWN2DkkkQOeVE0AIgQFsE47MvUsxD2qyGzYJgKNLcS/JITk/zukDwatKYs98HQIAiOyUrFNC45l9qQAbETvXAW+1DQCwEUR+DPAITwIgk6Uk0oW2Upkw3SpNFyvTB3YcatdFsZWIz8BWbmlEfH0Nxb7Xye3nVWAJu8TZ9ysE0Sbenh7ubS/LvgaC7Foqi45hIHF2eZhQiANi27Ye/D5TiXj/Smv8DakOACbcUYh4DBbQeuE41FjQ+mqo/V23rQ/lodY1o5QGU+uT+mzlpTrQFM+d2ILaHSBGii9tojacVUOilb41B3QA0JS9KarRvJvYs4QEFTmvsrbw5dnNXvqtIdSgeFZZ47l0uJYZrq21XXXsE1fo2ZZZdlsspOkO25y3gDx/8ji8N7okuLlb9ettZ/4efJI8/tt7SXyDN7D2KUW3vbJb7lC9qviqN/wEw6lDEu4QxQwMD8LaiyvAmGnZwxf5Z1zSP6G4LMyImXeTcPlXdOmxneq2eEpje9kgAo85oX4eHpDkcRz4RBvQm2GB+HUX40MIzV5uohiCdlVy2wa7+xLpmJA9e2K3weOo6Dh9SpMQTmJb9q69kCAqDY9ISwfqDtz9M/zcL1nZMy5KY1LJ/Tr5Pz3ie6lMibTCXOBobNfThQGjqdaQ23cWfvmGeeHEPnfF4Cxdb7f4vpZ/v6Z31XZ2yQ7QboqppZXe7JTlkFhOygoPggbzMdFJVwUzUcBEa/36f7KTqZxwVkbHfd76moICn7fG46srlL+nLIf/8PJ+NV3rtFk8foXBdCCTHPY81JSs/lki2y5gAp5ia1FHo3a6qFxWVmPVDlKpKyxlJmW84LCrWtNdb+wqrCgdXKDh+hdXf/YoVcGs1PZgZjpfFulsymyj/GyxXlXBGFiRtUDrlqR3K+pyR5dPF2Vsij8MOnqMQdNXG6kp9ywcOZEa6LVZ5dAAW3Fni94cKC53VGg0W6q0Q6OdNwhz3qOtRl+roSi/x+4K+hhjuNkzqihpObWkZ1rkD01n5kqoZM+sjD/gWYrQsFO+8vibKpurdlBTXtlvdNRZ9fyKr6l3XxU8slf7n93hNmpNl0nDuYcL282FRf6ohikLaovqC2x0oJoC0KojIkb2pkH3qybr2M1gGucm8FLLau/1JelqNrR9jfScz1ewMNi8ZqxEWm/jtdqzkfbgYw+rlHnM/ihtrVd87a184Mp6l7WztLKoL+wsT7jwIq/SCxnWW3JeFxKpMc9JiVS/XhbPtt+8J7/2pOKBmDDIBNKVAmmityWd221YrKzwUQodk3u6Rjr87lidy8vZ3EzIe1VHbNfqFNePqJppr3dowQ63f1fOej0OY6ff06+0N7GBRsWoQvWBPJP94zFJtjb3XXYoIUsn6Wu5Kud1IYltuU/O/nykZxtsNwN94IZQMoePt7YnUS9S2qM7D77xXW8BM5l4Gl73q/Oo+/krxLSh0+fuVzqbWgON8lGZ6gW5zKuwMqYsXd67VUNktjilt++WnM/T98Unmf59BQLwoA9ACgB5/dlW3gABQPvhNffP7/YlF7/5OP4FAHhrR2UBgHcPJv6/B/69g7eHIwLAgwEAQOA3o4L7QMT8s2PMtUyVkLs682raLHn+fXa5mQzyfJU03VCSc0DnRTTpBWleV3UlOQQgwSuIQEDEJI7tPIEZONQKAOAsoGcgKmdlYJI8kIHL99xuDi6DiwpeOo8sJFMQQEJU6peDQ0rUA2PSlGUzosIi5kjYWFgVkAhYebCv0oAxNE0i+iQazXQcGTTkJSrMyyJicg1nbaSJJuZMDVHIzGVYFDV23iCToY7jK2M9RgUsYzFIqzJF2mjzNrkNZMeWhxgXRfBJMazZJsLm9V8YMMPKxMXCoohHnYAqRaLppFPhRsaa1WPUFjZB0rfqz9qc81t/vRrHivv/HLAZf0f8vxs4+wEAAAA=) format("woff2")}
+@font-face{font-family:"BnDigits";font-weight:700;font-display:swap;size-adjust:112%;unicode-range:U+09E6-09EF;src:url(data:font/woff2;base64,d09GMgABAAAAAAdQAA8AAAAADBQAAAb2AAGzMwAAAAAAAAAAAAAAAAAAAAAAAAAAG4FsHDYGYD9TVEFUKgA0EQgKjQSKcgE2AiQDMAsaAAQgBYM2ByAMBxvgCSCeBTlZNA8Jlbbtn0rhLvbEw/f7sc69/yFmHc8MCRLRk1ZInqmExBAKTVdL2Chet25o+394N+0FqIXW0VAIQVoHD15Dag41p50rbE5358y0MjNBTkz/JmkvstHs9vGFr/b71Xffo/h0QbRESqaUE+T2LeaLiZXyh0RoEKJLIopnSiJRQsDmEgPt6AfTLiJwqEu2795NoNWKGrQ1R0UDpB33T3EDdjzFrQLstHvWFEhD43titZkY8g8FHAjxJ/0zpkA8glIXLZoFJYTjqXNbzFIpo+elNVoMWoIigLENuKGt1sbUKaoONAg0DVN0/YC+pBYTWmVspdIvhoGuFCFFL6e4TAqlGMvKFFtuYJnGilklVolTsuq5vOQA5SJEkLeUJgAb3d1iH1TBAMoZTl3faHDAzpgfWv4sxa9OAGgNpTIwEp+yZWharNguop8vGUe5dg/OQgApwVMoFwETVXAxNYloprePlT4t/+o3HeMvGYdkWUAMY4KJ7QrDlL0H5CpAfiltdBJZFOPNmroC+JZPjCONqjwRI0VJpLClKd1jh7ENRxDvZdR3ETyHpJ6LqO9xCPGGw/ThYBA8BxmtvdmBAIq6eMMPbjjbQk5nKEZfOVeOMj/cCJ5L2tYEEal9frfLE4Twze2hu1e7fSFEfekcu5Gxfgz1nc1TMWvRjA87Dxkag0jbW0+HrpfBRpecSZ2s8ZQ5Szq6DzwHJY/vhSHnZsS7gz16C7TuMdnbEy+8viK9KR/OUuGpMExfVvFufM13JA26x6+cQLx7o75AADzXHkkr7aPnGj7Mbnthct71mMFVqVm3ec+T5GU8OfgeeC7qp/r94NnKGMFWiz097Np07No9uv8Yf+TiQfAccw5PyT4dEpwMIPWOs/eH3Mfo/ahvhLF+882udAcB9uZmvwHPwuWeP+Qwa+TuWcnYZcx75AEdHsLZo89WU+HyVVSrawdKKxXzvLMXj4JnH53u3wSes6jLFIdo8pM17h+AzBw+gHi9yIbxT+T6p7aRkQ8Zzi0XnMOF/g1M/7ZNakeodEp6RfjGVE1UtrhAb5j2P5fNJt4B8QEqR7yZwO9K8TOVfDGOdYuLlEayoU1mtDTJ5eW5AvNa6shy1ayVnTZr3zxdDalr/BevipIoC+qdxIf60tTiKm3mQyHz03nRRCzOaQdhVtkmztTb7DON9okVVY5JM0m7fQZpnbSyssBRqFRZ84vyrVY13saFqFZrf6a+ktQqS6okWcqTqXHzXMeF8cREXuq/6vwKq0ZOVpemTzfZxNZSddanQsbv7hhZHB5IbtdUZPXUyFot1oKBRQY4dmdioWRueuYREfPCKjaCisqMtexmXrWrMCfDapXVs7PKBlp5bXWCEt7Qp2+wTg3949Z25g7JCjEvi/HN6sCJ1FaXMlsU+7kVH8rL07PKSPN1AZ+FJy4sm8jgEPmkSl7RnG0xdKmNg1U2xUC9fbLIUr/W2D2JXTZ/eqpoA5GyYaUuusU2pUsBJ4rKVp2RaE2Vg5lWe3+uvkoj4/Z8vPvSrMBllni1TDEuSYO/50m7DI1yc37N1EyHdWJmXo1ZTbocGAQzi1tT9ILpUuk7IlbcB2C6iYyP5tSbHzsTs8u8GT21ujlV5aa5ffUemQ0hHV2Pci6aFYuPXxITn410KnNL/r5gNT4sLVJn1mgtmqY2hQGtfU+DFwB7eTf/TDKa6HWOJ+MhRfoTic2wi5tfvJwcmIG1ut9PzbBmJW9uyIx05kx96WALMz4hRDxs00TOC5smtDy+waeJabJJvjl0IKNRX1zat0gL57+3tpQVG2Qd1faBNH1ja1MdbyUmHOSz/jmxC2eOcT5xr04gdhAzWzfwzyTTEa9jb5LwllL6h9Su3w2GO8yZSI2iDvgScTue8+uPipW/ljtqF3+2DClh2V84v7zHAX8LqaGxxVWPreTiQ3x+Af5bFsvP/bRpTTzxtmjmwG7+nSQ0aVU6jQT9LIBG8Z9uYKaWfspJQBBv1GzX5Q86E8z/R1OpPwF+bsd4APy5JIt+dfXqdGQhTQaIRgmCH4yyxt4A18u1QtY+T6I9d0NjXgBxWoDIAhAkDkR+hJ91oMslIMtjlLUB+HnhjTz1SxC0+wxoINAKiaVd1eIMVZQY4B7AjIZ+m6Op2WO0suh0tJj0Q7TBaNBYo02QDgHtoUca1GOspppmvhmGuA2aRUhFQcmg0DDI+vuKdJsUjFMD+oRqzDBhgmJvUl+h2WaF9001w0zFDLDzZplmJiM5ObehIBHa10Oml2GyY6zdRA3mM/TLqkKJKpllwWaK4mKYTf2rPkoyOgoKJnblGjiYkpQEVXI3hisVXuTUP/Wdhkw1hbDAZkFbXPo3rZLqya3eCirjPyJvdpT2FgAA) format("woff2")}
+@font-face{font-family:"BnDigits";font-weight:800 900;font-display:swap;size-adjust:112%;unicode-range:U+09E6-09EF;src:url(data:font/woff2;base64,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) format("woff2")}
 :root{
   --navy:#071a33; --navy2:#0b2748; --navy3:#123a66;
   --gold:#d9a441; --gold2:#ecca7a; --gold-soft:#f6e3b4;
@@ -11,11 +16,11 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body{margin:0;font-family:"BnDigits","Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;min-height:40px}
-h1,h2,h3{font-family:"Noto Serif Bengali","Hind Siliguri",serif;line-height:1.3;margin:0}
+h1,h2,h3{font-family:"BnDigits","Noto Serif Bengali","Hind Siliguri",serif;line-height:1.3;margin:0}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
 .sec{padding:64px 0}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap}
@@ -30,7 +35,7 @@ header{position:sticky;top:0;z-index:60;background:rgba(7,26,51,.97);backdrop-fi
 .header-in{display:flex;align-items:center;gap:18px;padding:10px 0}
 .brand{display:flex;align-items:center;gap:12px;flex:none;background:none;border:0;color:#fff;text-align:left;padding:0}
 .brand img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
-.brand b{font-family:"Noto Serif Bengali",serif;font-size:22px;color:var(--gold2);display:block;line-height:1.2}
+.brand b{font-family:"BnDigits","Noto Serif Bengali",serif;font-size:22px;color:var(--gold2);display:block;line-height:1.2}
 .brand span{font-size:12.5px;color:#c8d6ea;display:block;line-height:1.3}
 nav.main{display:flex;gap:4px;margin-left:auto}
 nav.main a{background:none;border:0;color:#e8eef7;font-size:16.5px;font-weight:600;padding:8px 13px;border-radius:10px;min-height:40px}
@@ -84,7 +89,7 @@ nav.main a:hover{background:rgba(217,164,65,.18);color:var(--gold2)}
 .mukhi-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}
 .mukhi-btn{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:9px;box-shadow:0 4px 14px rgba(7,26,51,.05);transition:transform .15s,border-color .15s,box-shadow .15s;color:var(--ink)}
 .mukhi-btn:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:var(--shadow)}
-.mukhi-btn .ball{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:"Noto Serif Bengali",serif;font-weight:800;font-size:21px;color:#fff;background:
+.mukhi-btn .ball{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:"BnDigits","Noto Serif Bengali",serif;font-weight:800;font-size:21px;color:#fff;background:
   radial-gradient(circle at 32% 28%,#a9744a,#6d4426 55%,#472a15);box-shadow:inset 0 0 0 2px rgba(236,202,122,.55),0 6px 14px rgba(71,42,21,.35);position:relative;overflow:hidden}
 .mukhi-btn .ball::after{content:"";position:absolute;inset:6px;border-radius:50%;background:repeating-conic-gradient(from 0deg,transparent 0deg 14deg,rgba(30,16,6,.45) 14deg 16deg)}
 .mukhi-btn .ball b{position:relative;z-index:1;text-shadow:0 1px 3px rgba(0,0,0,.6)}
@@ -119,7 +124,7 @@ nav.main a:hover{background:rgba(217,164,65,.18);color:var(--gold2)}
 
 /* nepal import / guide */
 .nepal-sec{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 60%,var(--navy3) 100%);color:#fff;position:relative;overflow:hidden}
-.nepal-sec::before{content:"ॐ";position:absolute;right:-30px;top:-90px;font-size:340px;color:rgba(236,202,122,.07);font-family:"Noto Serif Bengali",serif;line-height:1}
+.nepal-sec::before{content:"ॐ";position:absolute;right:-30px;top:-90px;font-size:340px;color:rgba(236,202,122,.07);font-family:"BnDigits","Noto Serif Bengali",serif;line-height:1}
 .nepal-sec h2{color:#fff}
 .nepal-sec .sec-head p{color:#c3d2e6}
 .nepal-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:26px;position:relative}
@@ -148,7 +153,7 @@ nav.main a:hover{background:rgba(217,164,65,.18);color:var(--gold2)}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .step{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:28px 24px;text-align:center;box-shadow:0 4px 16px rgba(7,26,51,.05);position:relative}
-.step .n{width:60px;height:60px;margin:0 auto 15px;border-radius:50%;display:grid;place-items:center;font-family:"Noto Serif Bengali",serif;font-size:26px;font-weight:800;color:#fff;background:linear-gradient(140deg,var(--orange2),var(--orange));box-shadow:0 10px 22px rgba(232,114,28,.35)}
+.step .n{width:60px;height:60px;margin:0 auto 15px;border-radius:50%;display:grid;place-items:center;font-family:"BnDigits","Noto Serif Bengali",serif;font-size:26px;font-weight:800;color:#fff;background:linear-gradient(140deg,var(--orange2),var(--orange));box-shadow:0 10px 22px rgba(232,114,28,.35)}
 .step h3{font-size:21px;color:var(--navy);margin-bottom:8px}
 .step p{margin:0;color:var(--muted)}
 
@@ -223,7 +228,7 @@ footer{background:#051224;color:#b9c9de;padding:56px 0 0;margin-top:0}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:34px;padding-bottom:40px}
 .foot-brand{display:flex;gap:13px;align-items:center;margin-bottom:14px}
 .foot-brand img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
-.foot-brand b{font-family:"Noto Serif Bengali",serif;font-size:23px;color:var(--gold2);display:block;line-height:1.25}
+.foot-brand b{font-family:"BnDigits","Noto Serif Bengali",serif;font-size:23px;color:var(--gold2);display:block;line-height:1.25}
 .foot-brand span{font-size:13.5px;color:#8fa5c0}
 footer h4{color:#fff;font-size:17px;margin:4px 0 14px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
@@ -308,7 +313,7 @@ details.burger[open] .mobile-menu{display:flex}
 .admin th{color:var(--navy)}
 .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
 .stat{background:var(--bg2);border:1.5px solid var(--line);border-radius:16px;padding:20px;text-align:center;color:var(--muted);font-weight:600}
-.stat b{display:block;font-size:32px;color:var(--navy);font-family:"Noto Serif Bengali",serif}
+.stat b{display:block;font-size:32px;color:var(--navy);font-family:"BnDigits","Noto Serif Bengali",serif}
 .grid-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .grid-form label{display:grid;gap:6px;font-weight:600;color:var(--navy)}
 .login-wrap{width:min(440px,100% - 32px);margin:60px auto 90px}
