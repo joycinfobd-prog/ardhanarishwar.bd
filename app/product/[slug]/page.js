@@ -41,7 +41,7 @@ export default async function ProductPage({ params }) {
             <div className="pd-gallery">
               <div className="main">
                 {p.featured ? <span className="badge">জনপ্রিয়</span> : null}
-                {p.imageUrl ? <img src={p.imageUrl} alt={p.name} /> : null}
+                {p.imageUrl ? <img src={p.imageUrl} alt={p.name} decoding="async" width="800" height="800" /> : null}
               </div>
             </div>
             <div className="pd-info">

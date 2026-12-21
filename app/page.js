@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { LOGO_SRC } from '../lib/logo';
-import { BRACELET_IMAGES } from '../lib/bracelet-images';
 import { getProducts, getSettings, orderLink } from '../lib/data';
 import { Header, Footer, ProductCard } from '../components/ui';
 
@@ -50,7 +49,7 @@ export default async function Home() {
             <div className="hero-logo">
               <div className="ring2"></div>
               <div className="ring"></div>
-              <img src={LOGO_SRC} alt="অর্ধনারীশ্বর — দেবী ও শিবের অর্ধেক অর্ধেক রূপ, মাঝে ত্রিশূল" />
+              <img src={LOGO_SRC} fetchPriority="high" alt="অর্ধনারীশ্বর — দেবী ও শিবের অর্ধেক অর্ধেক রূপ, মাঝে ত্রিশূল" />
             </div>
           </div>
         </section>
@@ -120,7 +119,7 @@ export default async function Home() {
             <div className="duo">
               <article className="duo-card">
                 {mala54?.imageUrl && (
-                  <img className="bg" src={mala54.imageUrl} alt="৫৪ পিস নেপালি রুদ্রাক্ষ মালা গলায় ধারণের জন্য" />
+                  <img className="bg" loading="lazy" decoding="async" src={mala54.imageUrl} alt="৫৪ পিস নেপালি রুদ্রাক্ষ মালা গলায় ধারণের জন্য" />
                 )}
                 <div className="shade"></div>
                 <div className="in">
@@ -130,7 +129,7 @@ export default async function Home() {
                 </div>
               </article>
               <article className="duo-card">
-                <img className="bg" style={{ objectPosition: 'center 58%' }} src={BRACELET_IMAGES['gold-rudraksha-bracelet']} alt="সোনালি রুদ্রাক্ষ ব্রেসলেট" />
+                <img className="bg" loading="lazy" decoding="async" style={{ objectPosition: 'center 58%' }} src="/img/gold-rudraksha-bracelet" alt="সোনালি রুদ্রাক্ষ ব্রেসলেট" />
                 <div className="shade"></div>
                 <div className="in">
                   <h3>রুদ্রাক্ষ ব্রেসলেট</h3>
@@ -154,7 +153,7 @@ export default async function Home() {
             <div className="nepal-grid">
               <div className="nepal-card">
                 <h3>সরাসরি নেপাল থেকে আমদানি</h3>
-                {oneMukhi?.imageUrl && <img src={oneMukhi.imageUrl} alt="নেপালি ১ মুখী রুদ্রাক্ষ" />}
+                {oneMukhi?.imageUrl && <img loading="lazy" decoding="async" src={oneMukhi.imageUrl} alt="নেপালি ১ মুখী রুদ্রাক্ষ" />}
                 <p style={{ marginTop: 16 }}>এটাই অর্ধনারীশ্বরের মূল পরিচিতি — নেপাল থেকে সরাসরি আমদানি করা আসল রুদ্রাক্ষ। প্রতিটি পণ্যের উৎস তার পেজেই স্পষ্ট লেখা থাকে; যে কয়েকটি পণ্য ইন্দোনেশিয়া বা ভারতের, সেগুলোর উৎসও সেভাবেই আলাদা করে লেখা আছে।</p>
                 <Link className="btn btn-gold" href="/catalog?origin=নেপাল">নেপাল থেকে আমদানি করা রুদ্রাক্ষ দেখুন</Link>
               </div>
@@ -215,7 +214,7 @@ export default async function Home() {
 
         <section className="sec" id="about" style={{ background: 'var(--bg2)', borderTop: '1px solid var(--line)' }}>
           <div className="wrap about-grid">
-            <div className="logo-box"><img src={LOGO_SRC} alt="অর্ধনারীশ্বর লোগো" /></div>
+            <div className="logo-box"><img loading="lazy" decoding="async" src={LOGO_SRC} alt="অর্ধনারীশ্বর লোগো" /></div>
             <div>
               <div className="orn">আমাদের কথা</div>
               <h2 style={{ fontSize: 'clamp(26px,4vw,38px)', color: 'var(--navy)', marginBottom: 14 }}>অর্ধনারীশ্বর — শিব ও শক্তির মিলন</h2>

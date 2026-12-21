@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { LOGO_SRC } from '../lib/logo';
-import { orderLink, priceText, formatPrice, discountPercent } from '../lib/data';
+import { orderLink, priceText, formatPrice, discountPercent } from '../lib/format';
 
 export function Header({ settings }) {
   const order = orderLink(settings, 'রুদ্রাক্ষ');
@@ -149,7 +149,7 @@ export function ProductCard({ p, settings }) {
       <Link href={`/product/${p.slug}`} className="ph" aria-label={`${p.name} বিস্তারিত দেখুন`}>
         {p.featured ? <span className="badge">জনপ্রিয়</span> : null}
         {p.imageUrl ? (
-          <img src={p.imageUrl} alt={p.name} loading="lazy" />
+          <img src={p.imageUrl} alt={p.name} loading="lazy" decoding="async" width="600" height="600" />
         ) : (
           <span className="noimg">ছবি শীঘ্রই আসছে</span>
         )}

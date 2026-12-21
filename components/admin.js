@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { resolveImage } from '../lib/bracelet-images';
+import { resolveImage } from '../lib/image-url';
 
 const api = async (url, method = 'GET', body) => {
   const res = await fetch(url, {
