@@ -58,7 +58,7 @@ export default function Catalog({ products, categories, settings }) {
           <option value="price-high">দাম: বেশি থেকে কম</option>
         </select>
       </div>
-      <p className="meta">{list.length}টি পণ্য</p>
+      <p className="meta">{String(list.length).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d])}টি পণ্য</p>
       {list.length ? (
         <div className="grid">
           {list.map((p) => (

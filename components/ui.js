@@ -23,10 +23,23 @@ export function Header({ settings }) {
             <Link href="/catalog?cat=মালা">মালা</Link>
             <Link href="/catalog?cat=ব্রেসলেট">ব্রেসলেট</Link>
             <Link href="/#about">আমাদের কথা</Link>
-            <a href={orderLink(settings, 'রুদ্রাক্ষ')} target="_blank" rel="noreferrer">
+            <a className="cta" href={orderLink(settings, 'রুদ্রাক্ষ')} target="_blank" rel="noreferrer">
               {settings.whatsapp ? 'WhatsApp' : 'Messenger'}
             </a>
           </nav>
+          <details className="burger">
+            <summary aria-label="মেনু">☰</summary>
+            <div className="menu">
+              <Link href="/">হোম</Link>
+              <Link href="/catalog?cat=রুদ্রাক্ষ">রুদ্রাক্ষ</Link>
+              <Link href="/catalog?cat=মালা">মালা</Link>
+              <Link href="/catalog?cat=ব্রেসলেট">ব্রেসলেট</Link>
+              <Link href="/#about">আমাদের কথা</Link>
+              <a href={orderLink(settings, 'রুদ্রাক্ষ')} target="_blank" rel="noreferrer">
+                {settings.whatsapp ? 'WhatsApp-এ কথা বলুন' : 'Messenger-এ কথা বলুন'}
+              </a>
+            </div>
+          </details>
         </div>
       </header>
     </>
@@ -62,15 +75,15 @@ export function Footer({ settings }) {
         </div>
       </footer>
       <div className="sticky-bar">
-        <Link href="/">হোম</Link>
-        <Link href="/catalog">কালেকশন</Link>
+        <Link href="/"><span className="ic">⌂</span>হোম</Link>
+        <Link href="/catalog"><span className="ic">◎</span>কালেকশন</Link>
         <a
           className="cta"
           href={orderLink(settings, 'রুদ্রাক্ষ')}
           target="_blank"
           rel="noreferrer"
         >
-          ইনবক্সে অর্ডার
+          ✉ ইনবক্সে অর্ডার
         </a>
       </div>
     </>

@@ -15,7 +15,7 @@ export default async function Home() {
     <>
       <Header settings={settings} />
       <div className="hero">
-        <img className="logo" src={LOGO_SRC} alt="অর্ধনারীশ্বর" />
+        <div className="logo-ring"><img className="logo" src={LOGO_SRC} alt="অর্ধনারীশ্বর" /></div>
         <div>
           <span className="badge">ॐ নেপাল থেকে সরাসরি আমদানি করা আসল রুদ্রাক্ষ</span>
         </div>
@@ -23,18 +23,18 @@ export default async function Home() {
           আসল রুদ্রাক্ষ, <span className="o">শিবের আশীর্বাদ</span>
         </h1>
         <p>{settings.heroSubtitle}</p>
-        <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+        <div className="hero-actions">
           <Link className="btn btn-gold" href="/catalog">কালেকশন দেখুন</Link>
           <a className="btn btn-outline" href={orderLink(settings, 'রুদ্রাক্ষ')} target="_blank" rel="noreferrer">
             {settings.whatsapp ? 'WhatsApp-এ কথা বলুন' : 'Messenger-এ কথা বলুন'}
           </a>
         </div>
-      </div>
       <div className="trust">
         <span>✔ নেপাল থেকে সরাসরি আমদানি</span>
         <span>✔ হাতে গাঁথা মালা</span>
         <span>✔ ক্যাশ অন ডেলিভারি</span>
         <span>✔ সরাসরি পরামর্শ</span>
+      </div>
       </div>
 
       <section className="block">
@@ -52,7 +52,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="block" style={{ background: '#fff' }}>
+      <section className="block alt">
         <div className="wrap">
           <h2>জনপ্রিয় রুদ্রাক্ষ</h2>
           <p className="sub">ক্রেতারা সবচেয়ে বেশি যা দেখেন</p>
@@ -79,10 +79,10 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="block" style={{ background: '#fff' }} id="about">
+      <section className="block alt" id="about">
         <div className="wrap" style={{ maxWidth: 820, textAlign: 'center' }}>
           <h2>আমাদের কথা</h2>
-          <p style={{ lineHeight: 1.9 }}>
+          <p style={{ lineHeight: 1.95, color: '#d7e3f5' }}>
             অর্ধনারীশ্বরের রুদ্রাক্ষ নেপাল থেকে সরাসরি আমদানি করা হয় এবং সরাসরি আপনার হাতে
             পৌঁছে দেওয়া হয়। মালাগুলো হাতে গাঁথা, তাই প্রতিটির আসল হওয়ার নিশ্চয়তা থাকে —
             উপকার আসে মালা আসল হওয়ার কারণে, শুধু দেখতে সুন্দর হওয়ার কারণে নয়।

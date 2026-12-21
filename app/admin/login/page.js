@@ -15,7 +15,7 @@ export default function Login() {
     else setErr('পাসওয়ার্ড ভুল। আবার চেষ্টা করুন।');
   }
   return (
-    <div style={{ maxWidth: 380, margin: '60px auto' }}>
+    <div className="login-wrap">
       <h1>অ্যাডমিন লগইন</h1>
       <form className="order" onSubmit={submit}>
         <input name="password" type="password" required placeholder="অ্যাডমিন পাসওয়ার্ড" />
