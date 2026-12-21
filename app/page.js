@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { LOGO_SRC } from '../lib/logo';
+import { BRACELET_IMAGES } from '../lib/bracelet-images';
 import { getProducts, getSettings, orderLink } from '../lib/data';
 import { Header, Footer, ProductCard } from '../components/ui';
 
@@ -13,13 +14,6 @@ export default async function Home() {
   const popular = featured.length ? featured : products.slice(0, 4);
   const mala54 = products.find((p) => p.slug === 'mala-54');
   const oneMukhi = products.find((p) => p.slug === '1mukhi');
-  const beads = Array.from({ length: 14 }, (_, i) => {
-    const a = (i / 14) * Math.PI * 2;
-    return {
-      left: Math.round(75 + Math.cos(a) * 62 - 13),
-      top: Math.round(75 + Math.sin(a) * 62 - 13),
-    };
-  });
   return (
     <>
       <Header settings={settings} />
@@ -135,18 +129,13 @@ export default async function Home() {
                   <Link className="btn btn-gold" href="/catalog?cat=মালা">মালা দেখুন</Link>
                 </div>
               </article>
-              <article className="duo-card pattern">
-                <div className="beads" aria-hidden="true">
-                  {beads.map((b, i) => (
-                    <i key={i} style={{ left: b.left, top: b.top }}></i>
-                  ))}
-                </div>
+              <article className="duo-card">
+                <img className="bg" style={{ objectPosition: 'center 58%' }} src={BRACELET_IMAGES['gold-rudraksha-bracelet']} alt="সোনালি রুদ্রাক্ষ ব্রেসলেট" />
+                <div className="shade"></div>
                 <div className="in">
                   <h3>রুদ্রাক্ষ ব্রেসলেট</h3>
                   <p>পুরুষ ও মহিলাদের জন্য, আপনার হাতের মাপ অনুযায়ী হাতে গাঁথা ব্রেসলেট। মাপ ও পছন্দের মুখী জানিয়ে ইনবক্স করুন — আপনার জন্যই বানিয়ে দেওয়া হবে।</p>
-                  <a className="btn btn-orange" href={orderLink(settings, 'রুদ্রাক্ষ ব্রেসলেট')} target="_blank" rel="noreferrer">
-                    ব্রেসলেটের জন্য ইনবক্স করুন
-                  </a>
+                  <Link className="btn btn-orange" href="/catalog?cat=ব্রেসলেট">ব্রেসলেট দেখুন</Link>
                 </div>
               </article>
             </div>

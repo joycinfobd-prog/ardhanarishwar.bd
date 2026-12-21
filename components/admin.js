@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { resolveImage } from '../lib/bracelet-images';
 
 const api = async (url, method = 'GET', body) => {
   const res = await fetch(url, {
@@ -29,7 +30,7 @@ export function ProductsList() {
         <tbody>
           {rows.map((p) => (
             <tr key={p.id}>
-              <td>{p.imageUrl && <img src={p.imageUrl} alt="" width="46" height="46" style={{ objectFit: 'cover', borderRadius: 8 }} />}</td>
+              <td>{p.imageUrl && <img src={resolveImage(p.imageUrl)} alt="" width="46" height="46" style={{ objectFit: 'cover', borderRadius: 8 }} />}</td>
               <td>{p.name}{p.featured ? ' ★' : ''}{!p.active ? ' (বন্ধ)' : ''}</td>
               <td>{p.category?.name || '—'}</td>
               <td>{p.price ? `৳${p.price}` : 'ইনবক্স'}</td>
@@ -119,7 +120,7 @@ export function ProductForm({ id }) {
         </label>
         <label>ক্রম (sort order)<input type="number" value={form.sortOrder} onChange={(e) => set('sortOrder', e.target.value)} /></label>
         <label>ছবি আপলোড (Blob স্টোরেজ থাকলে)<input type="file" accept="image/*" onChange={upload} /></label>
-        {form.imageUrl && <img src={form.imageUrl} alt="" style={{ width: 140, borderRadius: 10 }} />}
+        {form.imageUrl && <img src={resolveImage(form.imageUrl)} alt="" style={{ width: 140, borderRadius: 10 }} />}
         {AREAS.map(([k, label]) => (
           <label key={k} style={{ gridColumn: '1 / -1' }}>{label}
             <textarea rows={4} value={form[k] ?? ''} onChange={(e) => set(k, e.target.value)} />

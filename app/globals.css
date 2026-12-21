@@ -116,11 +116,6 @@ nav.main a:hover{background:rgba(217,164,65,.18);color:var(--gold2)}
 .duo-card .in{position:relative;padding:28px}
 .duo-card h3{font-size:28px;color:var(--gold2);margin-bottom:8px}
 .duo-card p{margin:0 0 18px;color:#e2ebf6;max-width:440px}
-.duo-card.pattern{background:
-  radial-gradient(420px 300px at 90% 0%,rgba(232,114,28,.5),transparent 60%),
-  linear-gradient(140deg,var(--navy3),var(--navy) 70%)}
-.beads{position:absolute;top:34px;right:34px;width:150px;height:150px;border-radius:50%;border:3px dashed rgba(236,202,122,.45)}
-.beads i{position:absolute;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#a9744a,#6d4426 55%,#472a15);box-shadow:inset 0 0 0 1.5px rgba(236,202,122,.5)}
 
 /* nepal import / guide */
 .nepal-sec{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 60%,var(--navy3) 100%);color:#fff;position:relative;overflow:hidden}
