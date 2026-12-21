@@ -27,6 +27,7 @@ model Product {
   origin       String    @default("")
   size         String    @default("")
   price        Int?
+  comparePrice Int?
   stock        Boolean   @default(true)
   featured     Boolean   @default(false)
   imageUrl     String    @default("")

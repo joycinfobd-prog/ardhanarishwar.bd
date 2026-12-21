@@ -26,6 +26,11 @@ export default function OrderForm({ product }) {
   return (
     <form className="order" onSubmit={submit}>
       <h3 style={{ margin: 0 }}>অর্ডার ফর্ম</h3>
+      {product.price ? (
+        <p style={{ margin: 0, fontWeight: 700 }}>
+          {product.name} — ৳{Number(product.price).toLocaleString('bn-BD')}
+        </p>
+      ) : null}
       <input name="customerName" required placeholder="আপনার নাম" />
       <input name="phone" required placeholder="মোবাইল নম্বর" />
       <textarea name="address" required placeholder="সম্পূর্ণ ঠিকানা" rows={2} />

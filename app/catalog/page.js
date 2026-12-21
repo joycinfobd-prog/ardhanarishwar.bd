@@ -22,7 +22,7 @@ export default async function CatalogPage() {
               <Link href="/">হোম</Link> / কালেকশন
             </div>
             <h2>রুদ্রাক্ষ কালেকশন</h2>
-            <p>প্রতিটির আসল ছবি দেখে বেছে নিন। দাম জানতে ইনবক্স করুন।</p>
+            <p>প্রতিটির আসল ছবি ও দাম দেখে বেছে নিন।</p>
           </div>
         </section>
         <div className="wrap">

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { LOGO_SRC } from '../lib/logo';
-import { orderLink, priceText } from '../lib/data';
+import { orderLink, priceText, formatPrice, discountPercent } from '../lib/data';
 
 export function Header({ settings }) {
   const order = orderLink(settings, 'রুদ্রাক্ষ');
@@ -107,7 +107,7 @@ export function Footer({ settings }) {
           </div>
           <div className="foot-bottom">
             <span>© অর্ধনারীশ্বর — নেপাল থেকে সরাসরি আমদানি করা আসল রুদ্রাক্ষ</span>
-            <span>দাম জানতে ইনবক্স করুন</span>
+            <span>অর্ডার করতে ইনবক্স করুন</span>
           </div>
         </div>
       </footer>
@@ -123,6 +123,22 @@ export function Footer({ settings }) {
         </a>
       </div>
     </>
+  );
+}
+
+export function PriceBlock({ p, large }) {
+  if (!p.price) return <div className={large ? 'pd-price' : 'price-note'}>দাম জানতে ইনবক্স করুন</div>;
+  const off = discountPercent(p);
+  return (
+    <div className={large ? 'price-block price-block-lg' : 'price-block'}>
+      <span className="price-main">{formatPrice(p.price)}</span>
+      {off && (
+        <>
+          <span className="price-compare">{formatPrice(p.comparePrice)}</span>
+          <span className="price-off">{Number(off).toLocaleString('bn-BD')}% ছাড়</span>
+        </>
+      )}
+    </div>
   );
 }
 
@@ -153,12 +169,12 @@ export function ProductCard({ p, settings }) {
         ) : (
           <span className="stock" style={{ color: '#c0392b' }}>● স্টক শেষ</span>
         )}
-        <div className="price-note">{priceText(p)}</div>
+        <PriceBlock p={p} />
         <div className="actions">
           <Link className="btn btn-line" href={`/product/${p.slug}`}>
             বিস্তারিত
           </Link>
-          <a className="btn btn-orange" href={orderLink(settings, p.name)} target="_blank" rel="noreferrer">
+          <a className="btn btn-orange" href={orderLink(settings, p.name, p.price)} target="_blank" rel="noreferrer">
             {settings.whatsapp ? 'WhatsApp-এ অর্ডার' : 'ইনবক্সে অর্ডার'}
           </a>
         </div>

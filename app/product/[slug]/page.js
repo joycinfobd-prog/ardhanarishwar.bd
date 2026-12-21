@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getProducts, getProductBySlug, getSettings, orderLink, priceText } from '../../../lib/data';
-import { Header, Footer, ProductCard } from '../../../components/ui';
+import { Header, Footer, ProductCard, PriceBlock } from '../../../components/ui';
 import OrderForm from '../../../components/OrderForm';
 
 export const dynamic = 'force-dynamic';
@@ -50,12 +50,10 @@ export default async function ProductPage({ params }) {
                 {p.origin && <span className="pill origin">উৎস: {p.origin}</span>}
               </div>
               <h1>{p.name}</h1>
-              <div className="pd-price">
-                {priceText(p)}
-                {!p.price && (
-                  <small>ইনবক্সে পণ্যের নাম লিখলেই দাম ও ডেলিভারি চার্জ জানিয়ে দেওয়া হবে।</small>
-                )}
-              </div>
+              <PriceBlock p={p} large />
+              {!p.price && (
+                <div className="pd-price"><small>ইনবক্সে পণ্যের নাম লিখলেই দাম ও ডেলিভারি চার্জ জানিয়ে দেওয়া হবে।</small></div>
+              )}
               {chips.length > 0 && (
                 <div className="chips">
                   {chips.map(([k, v]) => (
@@ -100,9 +98,9 @@ export default async function ProductPage({ params }) {
               )}
               <div className="order-box">
                 <h3>অর্ডার করুন</h3>
-                <p>ইনবক্সে পণ্যের নাম লিখলেই দাম ও ডেলিভারির বিস্তারিত জানিয়ে দেওয়া হবে।</p>
+                <p>{p.price ? 'অর্ডার করতে ইনবক্স করুন অথবা নিচের ফর্মটি পূরণ করুন। ডেলিভারি চার্জ ইনবক্সে জানিয়ে দেওয়া হবে।' : 'ইনবক্সে পণ্যের নাম লিখলেই দাম ও ডেলিভারির বিস্তারিত জানিয়ে দেওয়া হবে।'}</p>
                 <div className="row">
-                  <a className="btn btn-orange" href={orderLink(settings, p.name)} target="_blank" rel="noreferrer">
+                  <a className="btn btn-orange" href={orderLink(settings, p.name, p.price)} target="_blank" rel="noreferrer">
                     {settings.whatsapp ? 'WhatsApp-এ অর্ডার করুন' : 'Messenger-এ অর্ডার করুন'}
                   </a>
                 </div>

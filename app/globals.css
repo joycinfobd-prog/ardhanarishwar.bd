@@ -325,3 +325,13 @@ details.burger[open] .mobile-menu{display:flex}
   .hero-ctas .btn-gold{flex:0 0 auto}
   .hero-ctas .btn-ghost{flex:1}
 }
+
+/* price with compare/strike + discount badge */
+.price-block{margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.price-main{color:var(--orange);font-weight:800;font-size:19px}
+.price-compare{color:var(--muted);text-decoration:line-through;font-size:14.5px;font-weight:600}
+.price-off{background:#1e7d46;color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.price-block-lg{margin:14px 0 4px;padding-top:0}
+.price-block-lg .price-main{font-size:30px}
+.price-block-lg .price-compare{font-size:19px}
+.price-block-lg .price-off{font-size:13.5px;padding:3px 10px}

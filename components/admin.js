@@ -33,7 +33,7 @@ export function ProductsList() {
               <td>{p.imageUrl && <img src={resolveImage(p.imageUrl)} alt="" width="46" height="46" style={{ objectFit: 'cover', borderRadius: 8 }} />}</td>
               <td>{p.name}{p.featured ? ' ★' : ''}{!p.active ? ' (বন্ধ)' : ''}</td>
               <td>{p.category?.name || '—'}</td>
-              <td>{p.price ? `৳${p.price}` : 'ইনবক্স'}</td>
+              <td>{p.price ? `৳${p.price}${p.comparePrice ? ` (আগের দাম ৳${p.comparePrice})` : ''}` : 'ইনবক্স'}</td>
               <td>{p.stock ? 'আছে' : 'শেষ'}</td>
               <td style={{ whiteSpace: 'nowrap' }}>
                 <Link href={`/admin/products/${p.id}`}>এডিট</Link>{' '}
@@ -60,14 +60,14 @@ const AREAS = [
 export function ProductForm({ id }) {
   const [cats, setCats] = useState([]);
   const [form, setForm] = useState({
-    name: '', slug: '', categoryId: null, mukhi: '', origin: 'নেপাল', size: '', price: '',
+    name: '', slug: '', categoryId: null, mukhi: '', origin: 'নেপাল', size: '', price: '', comparePrice: '',
     stock: true, featured: false, imageUrl: '', description: '', benefits: '', whoCanUse: '',
     wearingRules: '', deity: '', graha: '', mantra: '', sortOrder: 0, active: true,
   });
   const [msg, setMsg] = useState('');
   useEffect(() => {
     api('/api/admin/categories').then(setCats).catch(() => {});
-    if (id) api(`/api/admin/products/${id}`).then((p) => setForm({ ...p, price: p.price ?? '' })).catch((e) => setMsg(String(e)));
+    if (id) api(`/api/admin/products/${id}`).then((p) => setForm({ ...p, price: p.price ?? '', comparePrice: p.comparePrice ?? '' })).catch((e) => setMsg(String(e)));
   }, [id]);
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
 
@@ -88,6 +88,7 @@ export function ProductForm({ id }) {
       ...form,
       categoryId: form.categoryId ? Number(form.categoryId) : null,
       price: form.price === '' || form.price === null ? null : Number(form.price),
+      comparePrice: form.comparePrice === '' || form.comparePrice === null || form.comparePrice === undefined ? null : Number(form.comparePrice),
       sortOrder: Number(form.sortOrder || 0),
     };
     delete body.id; delete body.category; delete body.createdAt; delete body.updatedAt;
@@ -117,6 +118,9 @@ export function ProductForm({ id }) {
         </label>
         <label>দাম (টাকা) — খালি রাখলে "দাম জানতে ইনবক্স করুন" দেখাবে
           <input type="number" min="0" value={form.price} onChange={(e) => set('price', e.target.value)} />
+        </label>
+        <label>আগের দাম / কাটা দাম (টাকা) — ছাড় দেখাতে, খালি রাখলে দেখাবে না
+          <input type="number" min="0" value={form.comparePrice} onChange={(e) => set('comparePrice', e.target.value)} />
         </label>
         <label>ক্রম (sort order)<input type="number" value={form.sortOrder} onChange={(e) => set('sortOrder', e.target.value)} /></label>
         <label>ছবি আপলোড (Blob স্টোরেজ থাকলে)<input type="file" accept="image/*" onChange={upload} /></label>

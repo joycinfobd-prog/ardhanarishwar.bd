@@ -44,7 +44,7 @@ export default async function Home() {
                 <span>·</span>
                 <span>✔ ক্যাশ অন ডেলিভারি</span>
                 <span>·</span>
-                <span>✔ দাম জানতে ইনবক্স করুন</span>
+                <span>✔ ওয়েবসাইটেই দাম দেখুন</span>
               </div>
             </div>
             <div className="hero-logo">

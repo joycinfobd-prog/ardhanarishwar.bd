@@ -19,14 +19,14 @@ async function main() {
   }
   for (const p of seed.products) {
     const { category, ...rest } = p;
-    const data = { ...rest, categoryId: catIds[category] ?? null, price: null };
+    const data = { ...rest, categoryId: catIds[category] ?? null };
     await prisma.product.upsert({
       where: { slug: p.slug },
       create: data,
       update: data,
     });
   }
-  console.log(`Seed done: ${seed.categories.length} categories, ${seed.products.length} products (no prices set).`);
+  console.log(`Seed done: ${seed.categories.length} categories, ${seed.products.length} products (with prices).`);
 }
 
 main()
