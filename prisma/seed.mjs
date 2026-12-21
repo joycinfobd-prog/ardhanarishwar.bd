@@ -8,6 +8,11 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const seed = JSON.parse(readFileSync(path.join(here, '../lib/seed-data.json'), 'utf8'));
 
 async function main() {
+  const existing = await prisma.product.count();
+  if (existing > 0 && !process.env.FORCE_SEED) {
+    console.log(`Seed skipped: ${existing} products already in DB (set FORCE_SEED=1 to overwrite).`);
+    return;
+  }
   const catIds = {};
   for (const c of seed.categories) {
     const row = await prisma.category.upsert({
