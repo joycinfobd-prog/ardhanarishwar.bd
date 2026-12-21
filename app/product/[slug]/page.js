@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getProducts, getProductBySlug, getSettings, orderLink, priceText } from '../../../lib/data';
 import { Header, Footer, ProductCard } from '../../../components/ui';
@@ -17,64 +18,121 @@ export default async function ProductPage({ params }) {
   const related = all
     .filter((x) => x.slug !== p.slug && x.categoryName === p.categoryName)
     .slice(0, 4);
+  const chips = [
+    p.deity && ['দেবতা', p.deity],
+    p.graha && ['গ্রহ', p.graha],
+    p.mantra && ['বীজ মন্ত্র', p.mantra],
+    p.size && ['সাইজ', p.size],
+    p.origin && ['উৎস', p.origin],
+  ].filter(Boolean);
   return (
     <>
       <Header settings={settings} />
-      <div className="wrap detail">
-        <div className="ph">
-          {p.imageUrl ? <img src={p.imageUrl} alt={p.name} /> : null}
-        </div>
-        <div>
-          <span className="meta">{p.stock ? 'স্টকে আছে' : 'স্টক শেষ'}{p.origin ? ` · উৎস: ${p.origin}` : ''}</span>
-          <h1>{p.name}</h1>
-          <div className="price" style={{ fontSize: 22 }}>{priceText(p)}</div>
-          <div className="chips">
-            {p.deity && <span>দেবতা: {p.deity}</span>}
-            {p.graha && <span>গ্রহ: {p.graha}</span>}
-            {p.mantra && <span>বীজ মন্ত্র: {p.mantra}</span>}
-            {p.size && <span>সাইজ: {p.size}</span>}
+      <main>
+        <div className="wrap pd">
+          <div className="crumb" style={{ color: 'var(--muted)' }}>
+            <Link href="/" style={{ color: 'var(--orange)', fontWeight: 700 }}>হোম</Link>
+            {' / '}
+            <Link href="/catalog" style={{ color: 'var(--orange)', fontWeight: 700 }}>কালেকশন</Link>
+            {' / '}
+            {p.name}
           </div>
-          {p.description && <p style={{ lineHeight: 1.8 }}>{p.description}</p>}
-          {lines(p.whoCanUse).length > 0 && (
-            <>
-              <h3>কারা ব্যবহার করতে পারবেন</h3>
-              <ul>{lines(p.whoCanUse).map((l, i) => <li key={i}>{l}</li>)}</ul>
-            </>
-          )}
-          {lines(p.benefits).length > 0 && (
-            <>
-              <h3>উপকারিতা</h3>
-              <p className="meta">শাস্ত্র মতে ও প্রচলিত বিশ্বাস অনুযায়ী</p>
-              <ul>{lines(p.benefits).map((l, i) => <li key={i}>{l}</li>)}</ul>
-            </>
-          )}
-          {lines(p.wearingRules).length > 0 && (
-            <>
-              <h3>ব্যবহারের নিয়ম</h3>
-              <ul>{lines(p.wearingRules).map((l, i) => <li key={i}>{l}</li>)}</ul>
-            </>
-          )}
-          <p style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <a className="btn btn-gold" href={orderLink(settings, p.name)} target="_blank" rel="noreferrer">
-              {settings.whatsapp ? 'WhatsApp-এ অর্ডার করুন' : 'Messenger-এ অর্ডার করুন'}
-            </a>
-          </p>
-          <p className="meta">✔ ক্যাশ অন ডেলিভারি · {settings.deliveryText}</p>
-          <OrderForm product={p} />
-        </div>
-      </div>
-      {related.length > 0 && (
-        <section className="block">
-          <div className="wrap">
-            <h2>আরও দেখুন</h2>
-            <div className="grid">
-              {related.map((r) => (
-                <ProductCard key={r.slug} p={r} settings={settings} />
-              ))}
+          <div className="pd-grid">
+            <div className="pd-gallery">
+              <div className="main">
+                {p.featured ? <span className="badge">জনপ্রিয়</span> : null}
+                {p.imageUrl ? <img src={p.imageUrl} alt={p.name} /> : null}
+              </div>
+            </div>
+            <div className="pd-info">
+              <div className="pd-badges">
+                <span className="pill stock">{p.stock ? '● স্টকে আছে' : '● স্টক শেষ'}</span>
+                {p.origin && <span className="pill origin">উৎস: {p.origin}</span>}
+              </div>
+              <h1>{p.name}</h1>
+              <div className="pd-price">
+                {priceText(p)}
+                {!p.price && (
+                  <small>ইনবক্সে পণ্যের নাম লিখলেই দাম ও ডেলিভারি চার্জ জানিয়ে দেওয়া হবে।</small>
+                )}
+              </div>
+              {chips.length > 0 && (
+                <div className="chips">
+                  {chips.map(([k, v]) => (
+                    <div key={k}>
+                      <b>{k}:</b>
+                      {v}
+                    </div>
+                  ))}
+                </div>
+              )}
+              {p.description && <p style={{ lineHeight: 1.8 }}>{p.description}</p>}
+              {lines(p.whoCanUse).length > 0 && (
+                <>
+                  <h3>কারা ব্যবহার করতে পারবেন</h3>
+                  <ul className="tick-list">
+                    {lines(p.whoCanUse).map((l, i) => (
+                      <li key={i}>{l}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {lines(p.benefits).length > 0 && (
+                <>
+                  <h3>মাহাত্ম্য ও উপকারিতা</h3>
+                  <p className="framing">শাস্ত্র মতে ও প্রচলিত বিশ্বাস অনুযায়ী —</p>
+                  <ul className="tick-list">
+                    {lines(p.benefits).map((l, i) => (
+                      <li key={i}>{l}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {lines(p.wearingRules).length > 0 && (
+                <>
+                  <h3>ব্যবহারের নিয়ম</h3>
+                  <ul className="tick-list">
+                    {lines(p.wearingRules).map((l, i) => (
+                      <li key={i}>{l}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              <div className="order-box">
+                <h3>অর্ডার করুন</h3>
+                <p>ইনবক্সে পণ্যের নাম লিখলেই দাম ও ডেলিভারির বিস্তারিত জানিয়ে দেওয়া হবে।</p>
+                <div className="row">
+                  <a className="btn btn-orange" href={orderLink(settings, p.name)} target="_blank" rel="noreferrer">
+                    {settings.whatsapp ? 'WhatsApp-এ অর্ডার করুন' : 'Messenger-এ অর্ডার করুন'}
+                  </a>
+                </div>
+                <div className="assure">
+                  <span>ক্যাশ অন ডেলিভারি</span>
+                  <span>{settings.deliveryText}</span>
+                </div>
+              </div>
+              <OrderForm product={p} />
             </div>
           </div>
-        </section>
-      )}
+        </div>
+        {related.length > 0 && (
+          <section className="sec" style={{ paddingTop: 6 }}>
+            <div className="wrap">
+              <div className="sec-head">
+                <div>
+                  <div className="orn">আরও দেখুন</div>
+                  <h2>সম্পর্কিত পণ্য</h2>
+                </div>
+              </div>
+              <div className="grid">
+                {related.map((r) => (
+                  <ProductCard key={r.slug} p={r} settings={settings} />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+      </main>
       <Footer settings={settings} />
     </>
   );

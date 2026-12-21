@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Suspense } from 'react';
 import { getProducts, getCategories, getSettings } from '../../lib/data';
 import { Header, Footer } from '../../components/ui';
@@ -14,15 +15,22 @@ export default async function CatalogPage() {
   return (
     <>
       <Header settings={settings} />
-      <section className="block">
+      <main>
+        <section className="cat-head">
+          <div className="wrap">
+            <div className="crumb">
+              <Link href="/">হোম</Link> / কালেকশন
+            </div>
+            <h2>রুদ্রাক্ষ কালেকশন</h2>
+            <p>প্রতিটির আসল ছবি দেখে বেছে নিন। দাম জানতে ইনবক্স করুন।</p>
+          </div>
+        </section>
         <div className="wrap">
-          <h2>রুদ্রাক্ষ কালেকশন</h2>
-          <p className="sub">নেপাল থেকে সরাসরি আমদানি করা আসল রুদ্রাক্ষ</p>
           <Suspense>
             <Catalog products={products} categories={categories} settings={settings} />
           </Suspense>
         </div>
-      </section>
+      </main>
       <Footer settings={settings} />
     </>
   );

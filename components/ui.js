@@ -3,43 +3,50 @@ import { LOGO_SRC } from '../lib/logo';
 import { orderLink, priceText } from '../lib/data';
 
 export function Header({ settings }) {
+  const order = orderLink(settings, 'রুদ্রাক্ষ');
+  const label = settings.whatsapp ? 'WhatsApp' : 'Messenger';
   return (
     <>
       {settings.announcement ? (
         <div className="announce">{settings.announcement}</div>
       ) : null}
-      <header className="site">
+      <header>
         <div className="wrap">
-          <Link href="/" style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-            <img className="logo" src={LOGO_SRC} alt="অর্ধনারীশ্বর লোগো" />
-            <span className="brand">
-              অর্ধনারীশ্বর
-              <small>আসল রুদ্রাক্ষ, শিবের আশীর্বাদ</small>
-            </span>
-          </Link>
-          <nav className="main">
-            <Link href="/">হোম</Link>
-            <Link href="/catalog?cat=রুদ্রাক্ষ">রুদ্রাক্ষ</Link>
-            <Link href="/catalog?cat=মালা">মালা</Link>
-            <Link href="/catalog?cat=ব্রেসলেট">ব্রেসলেট</Link>
-            <Link href="/#about">আমাদের কথা</Link>
-            <a className="cta" href={orderLink(settings, 'রুদ্রাক্ষ')} target="_blank" rel="noreferrer">
-              {settings.whatsapp ? 'WhatsApp' : 'Messenger'}
-            </a>
-          </nav>
-          <details className="burger">
-            <summary aria-label="মেনু">☰</summary>
-            <div className="menu">
+          <div className="header-in">
+            <Link className="brand" href="/" aria-label="অর্ধনারীশ্বর হোম">
+              <img src={LOGO_SRC} alt="অর্ধনারীশ্বর লোগো" />
+              <span>
+                <b>অর্ধনারীশ্বর</b>
+                <span>আসল রুদ্রাক্ষ, শিবের আশীর্বাদ</span>
+              </span>
+            </Link>
+            <nav className="main" aria-label="প্রধান মেনু">
               <Link href="/">হোম</Link>
               <Link href="/catalog?cat=রুদ্রাক্ষ">রুদ্রাক্ষ</Link>
               <Link href="/catalog?cat=মালা">মালা</Link>
               <Link href="/catalog?cat=ব্রেসলেট">ব্রেসলেট</Link>
+              <Link href="/#nepal-import">নেপাল থেকে সরাসরি</Link>
               <Link href="/#about">আমাদের কথা</Link>
-              <a href={orderLink(settings, 'রুদ্রাক্ষ')} target="_blank" rel="noreferrer">
-                {settings.whatsapp ? 'WhatsApp-এ কথা বলুন' : 'Messenger-এ কথা বলুন'}
-              </a>
-            </div>
-          </details>
+            </nav>
+            <a className="btn btn-orange header-cta" href={order} target="_blank" rel="noreferrer">
+              ইনবক্সে অর্ডার করুন
+            </a>
+            <details className="burger">
+              <summary aria-label="মেনু খুলুন">☰</summary>
+              <div className="mobile-menu">
+                <Link href="/">হোম</Link>
+                <Link href="/catalog?cat=রুদ্রাক্ষ">রুদ্রাক্ষ</Link>
+                <Link href="/catalog?cat=মালা">মালা</Link>
+                <Link href="/catalog?cat=ব্রেসলেট">ব্রেসলেট</Link>
+                <Link href="/#nepal-import">নেপাল থেকে সরাসরি আমদানি</Link>
+                <Link href="/#about">আমাদের কথা</Link>
+                <Link href="/catalog?cat=পূজার সামগ্রী">পূজার সামগ্রী</Link>
+                <a href={order} target="_blank" rel="noreferrer">
+                  {label}-এ কথা বলুন
+                </a>
+              </div>
+            </details>
+          </div>
         </div>
       </header>
     </>
@@ -47,42 +54,71 @@ export function Header({ settings }) {
 }
 
 export function Footer({ settings }) {
+  const order = orderLink(settings, 'রুদ্রাক্ষ');
   return (
     <>
-      <footer className="site">
-        <div className="wrap foot-grid">
-          <div>
-            <h4>অর্ধনারীশ্বর</h4>
-            <p>নেপাল থেকে সরাসরি আমদানি করা আসল রুদ্রাক্ষ, সরাসরি আপনার হাতে পৌঁছে দিই।</p>
+      <footer>
+        <div className="wrap">
+          <div className="foot-grid">
+            <div>
+              <div className="foot-brand">
+                <img src={LOGO_SRC} alt="অর্ধনারীশ্বর লোগো" />
+                <span>
+                  <b>অর্ধনারীশ্বর</b>
+                  <span>আসল রুদ্রাক্ষ, শিবের আশীর্বাদ</span>
+                </span>
+              </div>
+              <p>নেপাল থেকে সরাসরি আমদানি করা আসল রুদ্রাক্ষ, সরাসরি আপনার হাতে পৌঁছে দিই।</p>
+            </div>
+            <div>
+              <h4>কালেকশন</h4>
+              <ul>
+                <li><Link href="/catalog?cat=রুদ্রাক্ষ">১–১৩ মুখী রুদ্রাক্ষ</Link></li>
+                <li><Link href="/catalog?mukhi=গণেশ">গণেশ মুখী</Link></li>
+                <li><Link href="/catalog?mukhi=গৌরীশংকর">গৌরীশংকর</Link></li>
+                <li><Link href="/catalog?cat=মালা">হাতে গাঁথা মালা</Link></li>
+                <li><Link href="/catalog?cat=ব্রেসলেট">ব্রেসলেট</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h4>সহায়তা</h4>
+              <ul>
+                <li><Link href="/#nepal-import">নেপাল থেকে সরাসরি আমদানি</Link></li>
+                <li><Link href="/#about">আমাদের কথা</Link></li>
+                <li><Link href="/catalog">সব পণ্য</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h4>যোগাযোগ</h4>
+              <ul>
+                <li>
+                  <a href={settings.facebook} target="_blank" rel="noreferrer">
+                    ফেসবুক পেজ: facebook.com/ardhanarishwar.bd
+                  </a>
+                </li>
+                <li>
+                  <a href={order} target="_blank" rel="noreferrer">
+                    {settings.whatsapp ? 'WhatsApp-এ মেসেজ করুন' : 'Messenger-এ মেসেজ করুন'}
+                  </a>
+                </li>
+                <li>{settings.deliveryText}</li>
+              </ul>
+            </div>
           </div>
-          <div>
-            <h4>কালেকশন</h4>
-            <Link href="/catalog?cat=রুদ্রাক্ষ">১–১৩ মুখী রুদ্রাক্ষ</Link>
-            <Link href="/catalog?cat=মালা">মালা</Link>
-            <Link href="/catalog?cat=ব্রেসলেট">ব্রেসলেট</Link>
-            <Link href="/catalog">সব পণ্য</Link>
-          </div>
-          <div>
-            <h4>যোগাযোগ</h4>
-            <a href={settings.facebook} target="_blank" rel="noreferrer">
-              ফেসবুক পেজ: facebook.com/ardhanarishwar.bd
-            </a>
-            <a href={orderLink(settings, 'রুদ্রাক্ষ')} target="_blank" rel="noreferrer">
-              {settings.whatsapp ? 'WhatsApp-এ মেসেজ করুন' : 'Messenger-এ মেসেজ করুন'}
-            </a>
-            <p>{settings.deliveryText}</p>
+          <div className="foot-bottom">
+            <span>© অর্ধনারীশ্বর — নেপাল থেকে সরাসরি আমদানি করা আসল রুদ্রাক্ষ</span>
+            <span>দাম জানতে ইনবক্স করুন</span>
           </div>
         </div>
       </footer>
-      <div className="sticky-bar">
-        <Link href="/"><span className="ic">⌂</span>হোম</Link>
-        <Link href="/catalog"><span className="ic">◎</span>কালেকশন</Link>
-        <a
-          className="cta"
-          href={orderLink(settings, 'রুদ্রাক্ষ')}
-          target="_blank"
-          rel="noreferrer"
-        >
+      <div className="bottom-bar">
+        <Link href="/">
+          <span className="ic">⌂</span>হোম
+        </Link>
+        <Link href="/catalog">
+          <span className="ic">◎</span>কালেকশন
+        </Link>
+        <a className="cta" href={order} target="_blank" rel="noreferrer">
           ✉ ইনবক্সে অর্ডার
         </a>
       </div>
@@ -91,23 +127,42 @@ export function Footer({ settings }) {
 }
 
 export function ProductCard({ p, settings }) {
+  const meta = [p.origin ? `${p.origin} সংগ্রহ` : null, p.size].filter(Boolean);
   return (
-    <div className="card">
-      <Link href={`/product/${p.slug}`} className="ph">
-        {p.imageUrl ? <img src={p.imageUrl} alt={p.name} loading="lazy" /> : <span>ছবি শীঘ্রই আসছে</span>}
+    <article className="card">
+      <Link href={`/product/${p.slug}`} className="ph" aria-label={`${p.name} বিস্তারিত দেখুন`}>
+        {p.featured ? <span className="badge">জনপ্রিয়</span> : null}
+        {p.imageUrl ? (
+          <img src={p.imageUrl} alt={p.name} loading="lazy" />
+        ) : (
+          <span className="noimg">ছবি শীঘ্রই আসছে</span>
+        )}
       </Link>
       <div className="bd">
-        <h3>
-          <Link href={`/product/${p.slug}`}>{p.name}</Link>
-        </h3>
+        <h3>{p.name}</h3>
         <div className="meta">
-          {[p.size, p.origin, p.stock ? 'স্টকে আছে' : 'স্টক শেষ'].filter(Boolean).join(' · ')}
+          {meta.map((m, i) => (
+            <span key={m}>
+              {i > 0 && <span className="dot">• </span>}
+              {m}
+            </span>
+          ))}
         </div>
-        <div className="price">{priceText(p)}</div>
-        <a className="btn btn-orange" href={orderLink(settings, p.name)} target="_blank" rel="noreferrer">
-          {settings.whatsapp ? 'WhatsApp-এ অর্ডার করুন' : 'ইনবক্সে অর্ডার করুন'}
-        </a>
+        {p.stock ? (
+          <span className="stock">● স্টকে আছে</span>
+        ) : (
+          <span className="stock" style={{ color: '#c0392b' }}>● স্টক শেষ</span>
+        )}
+        <div className="price-note">{priceText(p)}</div>
+        <div className="actions">
+          <Link className="btn btn-line" href={`/product/${p.slug}`}>
+            বিস্তারিত
+          </Link>
+          <a className="btn btn-orange" href={orderLink(settings, p.name)} target="_blank" rel="noreferrer">
+            {settings.whatsapp ? 'WhatsApp-এ অর্ডার' : 'ইনবক্সে অর্ডার'}
+          </a>
+        </div>
       </div>
-    </div>
+    </article>
   );
 }
