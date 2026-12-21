@@ -210,6 +210,7 @@ const SETTING_FIELDS = [
   ['announcement', 'উপরে ঘোষণা বার (খালি রাখলে দেখাবে না)'],
   ['deliveryText', 'ডেলিভারির লেখা'],
   ['facebook', 'ফেসবুক পেজের লিংক'],
+  ['metaPixelId', 'Meta Pixel ID (শুধু সংখ্যা — Ads Manager → Events Manager থেকে পাবেন; খালি রাখলে পিক্সেল চলবে না)'],
 ];
 
 export function SettingsAdmin() {
@@ -220,10 +221,16 @@ export function SettingsAdmin() {
     <>
       <h1>সেটিংস</h1>
       {msg && <div className="ok" style={{ marginBottom: 12 }}>{msg}</div>}
-      <form className="grid-form" onSubmit={async (e) => { e.preventDefault(); try { await api('/api/admin/settings', 'PUT', form); setMsg('সেভ হয়েছে ✔'); } catch (err) { setMsg('ত্রুটি: ' + err.message); } }}>
+      <form className="grid-form" onSubmit={async (e) => { e.preventDefault(); const pid = (form.metaPixelId || '').trim(); if (pid && !/^\d{5,20}$/.test(pid)) { setMsg('ত্রুটি: Meta Pixel ID শুধু সংখ্যা হতে হবে'); return; } try { await api('/api/admin/settings', 'PUT', { ...form, metaPixelId: pid }); setMsg('সেভ হয়েছে ✔'); } catch (err) { setMsg('ত্রুটি: ' + err.message); } }}>
         {SETTING_FIELDS.map(([k, label]) => (
           <label key={k} style={{ gridColumn: '1 / -1' }}>{label}
-            <input value={form[k] ?? ''} onChange={(e) => setForm({ ...form, [k]: e.target.value })} />
+            <input
+              value={form[k] ?? ''}
+              inputMode={k === 'metaPixelId' ? 'numeric' : undefined}
+              pattern={k === 'metaPixelId' ? '[0-9]*' : undefined}
+              placeholder={k === 'metaPixelId' ? 'যেমন 123456789012345' : undefined}
+              onChange={(e) => setForm({ ...form, [k]: e.target.value })}
+            />
           </label>
         ))}
         <button className="btn btn-orange">সেভ করুন</button>

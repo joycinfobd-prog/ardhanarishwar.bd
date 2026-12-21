@@ -1,12 +1,21 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { pixelTrack, productParams } from '../lib/pixel';
 
 export default function OrderForm({ product }) {
   const [state, setState] = useState('');
+  const checkoutStarted = useRef(false);
+  function startCheckout() {
+    if (checkoutStarted.current) return;
+    checkoutStarted.current = true;
+    pixelTrack('InitiateCheckout', productParams(product));
+  }
   async function submit(e) {
     e.preventDefault();
+    startCheckout();
     setState('sending');
     const f = new FormData(e.target);
+    const quantity = Number(f.get('quantity') || 1);
     const res = await fetch('/api/orders', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -14,17 +23,21 @@ export default function OrderForm({ product }) {
         customerName: f.get('customerName'),
         phone: f.get('phone'),
         address: f.get('address'),
-        quantity: Number(f.get('quantity') || 1),
+        quantity,
         note: f.get('note') || '',
         productId: product.id > 0 ? product.id : null,
         productName: product.name,
       }),
     });
     setState(res.ok ? 'ok' : 'err');
-    if (res.ok) e.target.reset();
+    if (res.ok) {
+      // COD order placed: Purchase when price known, otherwise Lead.
+      pixelTrack(product.price ? 'Purchase' : 'Lead', productParams(product, quantity));
+      e.target.reset();
+    }
   }
   return (
-    <form className="order" onSubmit={submit}>
+    <form className="order" onSubmit={submit} onFocus={startCheckout}>
       <h3 style={{ margin: 0 }}>অর্ডার ফর্ম</h3>
       {product.price ? (
         <p style={{ margin: 0, fontWeight: 700 }}>

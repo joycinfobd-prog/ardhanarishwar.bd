@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getProducts, getProductBySlug, getSettings, orderLink, priceText } from '../../../lib/data';
 import { Header, Footer, ProductCard, PriceBlock } from '../../../components/ui';
 import OrderForm from '../../../components/OrderForm';
+import { PixelViewContent } from '../../../components/MetaPixel';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,6 +29,7 @@ export default async function ProductPage({ params }) {
   return (
     <>
       <Header settings={settings} />
+      <PixelViewContent product={{ name: p.name, slug: p.slug, price: p.price }} />
       <main>
         <div className="wrap pd">
           <div className="crumb" style={{ color: 'var(--muted)' }}>

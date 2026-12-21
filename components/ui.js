@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import { LOGO_SRC } from '../lib/logo';
 import { orderLink, priceText, formatPrice, discountPercent } from '../lib/format';
+import MetaPixel from './MetaPixel';
 
 export function Header({ settings }) {
   const order = orderLink(settings, 'রুদ্রাক্ষ');
   const label = settings.whatsapp ? 'WhatsApp' : 'Messenger';
   return (
     <>
+      <MetaPixel pixelId={settings.metaPixelId} />
       {settings.announcement ? (
         <div className="announce">{settings.announcement}</div>
       ) : null}
@@ -86,6 +88,9 @@ export function Footer({ settings }) {
                 <li><Link href="/#nepal-import">নেপাল থেকে সরাসরি আমদানি</Link></li>
                 <li><Link href="/#about">আমাদের কথা</Link></li>
                 <li><Link href="/catalog">সব পণ্য</Link></li>
+                <li><Link href="/privacy">প্রাইভেসি পলিসি</Link></li>
+                <li><Link href="/return-policy">রিটার্ন ও এক্সচেঞ্জ</Link></li>
+                <li><Link href="/terms">শর্তাবলি</Link></li>
               </ul>
             </div>
             <div>
