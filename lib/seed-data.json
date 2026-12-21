@@ -161,7 +161,7 @@
       "deity": "কালাগ্নি রুদ্র",
       "graha": "বৃহস্পতি",
       "mantra": "ওঁ হ্রীং নমঃ",
-      "sortOrder": 6,
+      "sortOrder": 17,
       "active": true
     },
     {
@@ -457,8 +457,8 @@
       "mukhi": "৫",
       "origin": "নেপাল",
       "size": "",
-      "price": null,
-      "comparePrice": null,
+      "price": 250,
+      "comparePrice": 300,
       "stock": true,
       "featured": false,
       "imageUrl": "img:5mukhi-premium",
@@ -469,7 +469,7 @@
       "deity": "কালাগ্নি রুদ্র",
       "graha": "বৃহস্পতি",
       "mantra": "ওঁ হ্রীং নমঃ",
-      "sortOrder": 17,
+      "sortOrder": 6,
       "active": true
     },
     {
