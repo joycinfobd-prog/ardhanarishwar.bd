@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { resolveImage } from '../lib/image-url';
+import { formatPrice } from '../lib/format';
 
 const api = async (url, method = 'GET', body) => {
   const res = await fetch(url, {
@@ -174,32 +175,68 @@ export function CategoriesAdmin() {
 
 const STATUS = { new: 'নতুন', confirmed: 'নিশ্চিত', delivered: 'ডেলিভারি হয়েছে', cancelled: 'বাতিল' };
 
+function OrderRow({ o, reload }) {
+  const [amount, setAmount] = useState(o.amount ?? 0);
+  const [delivery, setDelivery] = useState(o.deliveryCharge ?? 0);
+  const [msg, setMsg] = useState('');
+  const total = (Number(amount) || 0) + (Number(delivery) || 0);
+  async function save() {
+    try {
+      await api(`/api/admin/orders/${o.id}`, 'PATCH', {
+        amount: Math.max(0, Math.round(Number(amount) || 0)),
+        deliveryCharge: Math.max(0, Math.round(Number(delivery) || 0)),
+      });
+      setMsg('সেভ হয়েছে ✔');
+      reload();
+    } catch (e) {
+      setMsg('ত্রুটি: ' + e.message);
+    }
+  }
+  return (
+    <tr>
+      <td>{new Date(o.createdAt).toLocaleString('bn-BD')}</td>
+      <td>{o.customerName}<br />{o.phone}</td>
+      <td>{o.productName} × {o.quantity}{o.note ? <><br /><small>{o.note}</small></> : null}</td>
+      <td>{o.address}</td>
+      <td style={{ whiteSpace: 'nowrap' }}>
+        <label><small>পণ্যের টাকা</small><br />
+          <input type="number" min="0" value={amount} onChange={(e) => setAmount(e.target.value)} style={{ width: 90 }} />
+        </label><br />
+        <label><small>ডেলিভারি চার্জ</small><br />
+          <input type="number" min="0" value={delivery} onChange={(e) => setDelivery(e.target.value)} style={{ width: 90 }} />
+        </label><br />
+        <b>মোট {formatPrice(total)}</b><br />
+        <button onClick={save}>সেভ</button>
+        {msg && <><br /><small>{msg}</small></>}
+      </td>
+      <td>
+        <select value={o.status} onChange={async (e) => { await api(`/api/admin/orders/${o.id}`, 'PATCH', { status: e.target.value }); reload(); }}>
+          {Object.entries(STATUS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+        </select>
+      </td>
+    </tr>
+  );
+}
+
 export function OrdersAdmin() {
   const [rows, setRows] = useState(null);
   const load = () => api('/api/admin/orders').then((d) => setRows(Array.isArray(d) ? d : [])).catch(() => setRows([]));
   useEffect(() => { load(); }, []);
   if (!rows) return <p>লোড হচ্ছে…</p>;
+  const pending = rows.filter((o) => o.status !== 'cancelled' && o.status !== 'delivered')
+    .reduce((s, o) => s + (o.amount || 0) + (o.deliveryCharge || 0), 0);
   return (
     <>
       <h1>অর্ডার ({rows.length})</h1>
+      <p>পেন্ডিং টাকা: <b>{formatPrice(pending)}</b> <small>(ডেলিভারি চার্জসহ, বাতিল ও ডেলিভারি হওয়া বাদে)</small></p>
+      <div style={{ overflowX: 'auto' }}>
       <table>
-        <thead><tr><th>তারিখ</th><th>ক্রেতা</th><th>পণ্য</th><th>ঠিকানা</th><th>অবস্থা</th></tr></thead>
+        <thead><tr><th>তারিখ</th><th>ক্রেতা</th><th>পণ্য</th><th>ঠিকানা</th><th>টাকা</th><th>অবস্থা</th></tr></thead>
         <tbody>
-          {rows.map((o) => (
-            <tr key={o.id}>
-              <td>{new Date(o.createdAt).toLocaleString('bn-BD')}</td>
-              <td>{o.customerName}<br />{o.phone}</td>
-              <td>{o.productName} × {o.quantity}{o.note ? <><br /><small>{o.note}</small></> : null}</td>
-              <td>{o.address}</td>
-              <td>
-                <select value={o.status} onChange={async (e) => { await api(`/api/admin/orders/${o.id}`, 'PATCH', { status: e.target.value }); load(); }}>
-                  {Object.entries(STATUS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-                </select>
-              </td>
-            </tr>
-          ))}
+          {rows.map((o) => <OrderRow key={o.id} o={o} reload={load} />)}
         </tbody>
       </table>
+      </div>
     </>
   );
 }

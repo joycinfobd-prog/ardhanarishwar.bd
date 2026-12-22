@@ -313,6 +313,7 @@ details.burger[open] .mobile-menu{display:flex}
 .admin th{color:var(--navy)}
 .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
 .stat{background:var(--bg2);border:1.5px solid var(--line);border-radius:16px;padding:20px;text-align:center;color:var(--muted);font-weight:600}
+.stat.money b{font-size:24px}
 .stat b{display:block;font-size:32px;color:var(--navy);font-family:"BnDigits","Noto Serif Bengali",serif}
 .grid-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .grid-form label{display:grid;gap:6px;font-weight:600;color:var(--navy)}

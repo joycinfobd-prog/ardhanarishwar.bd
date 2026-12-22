@@ -6,6 +6,6 @@ export async function PATCH(req, { params }) {
   const parsed = orderStatusSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: 'Invalid' }, { status: 400 });
   return NextResponse.json(
-    await prisma.order.update({ where: { id: Number(params.id) }, data: { status: parsed.data.status } })
+    await prisma.order.update({ where: { id: Number(params.id) }, data: parsed.data })
   );
 }

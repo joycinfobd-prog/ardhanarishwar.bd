@@ -9,12 +9,14 @@ export async function POST(req) {
   const d = parsed.data;
   // productId may come from fallback data before DB seeding; verify it exists
   let productId = d.productId || null;
+  let amount = 0;
   if (productId) {
-    const exists = await prisma.product.findUnique({ where: { id: productId } }).catch(() => null);
-    if (!exists) productId = null;
+    const product = await prisma.product.findUnique({ where: { id: productId } }).catch(() => null);
+    if (!product) productId = null;
+    else if (product.price) amount = product.price * d.quantity;
   }
   try {
-    const order = await prisma.order.create({ data: { ...d, productId } });
+    const order = await prisma.order.create({ data: { ...d, productId, amount } });
     return NextResponse.json({ ok: true, id: order.id });
   } catch {
     return NextResponse.json({ error: 'DB unavailable' }, { status: 503 });

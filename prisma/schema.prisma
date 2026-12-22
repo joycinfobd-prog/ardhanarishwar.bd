@@ -54,6 +54,8 @@ model Order {
   product     Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
   productName String   @default("")
   quantity    Int      @default(1)
+  amount      Int      @default(0) // order total in taka (price x quantity snapshot)
+  deliveryCharge Int   @default(0)
   note        String   @default("")
   status      String   @default("new") // new | confirmed | delivered | cancelled
   createdAt   DateTime @default(now())
