@@ -1,6 +1,21 @@
 import Link from 'next/link';
+import AdminInstallPrompt from '../../components/AdminInstallPrompt';
 
 export const dynamic = 'force-dynamic';
+
+// Admin-only PWA: manifest linked here only, never on the public site.
+export const metadata = {
+  title: 'অর্ধনারীশ্বর অ্যাডমিন',
+  manifest: '/admin-manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    title: 'অ্যাডমিন',
+    statusBarStyle: 'black-translucent',
+  },
+  icons: { apple: '/admin-icon/192' },
+};
+
+export const viewport = { themeColor: '#071a33' };
 
 export default function AdminLayout({ children }) {
   return (
@@ -18,6 +33,7 @@ export default function AdminLayout({ children }) {
         <Link href="/">ওয়েবসাইট দেখুন</Link>
       </aside>
       <main>{children}</main>
+      <AdminInstallPrompt />
     </div>
   );
 }
