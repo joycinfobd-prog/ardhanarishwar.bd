@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ProductCard } from './ui';
+import { isInStock } from '../lib/format';
 
 const bn = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
 
@@ -20,7 +21,7 @@ export default function Catalog({ products, categories, settings }) {
         (!cat || p.categoryName === cat) &&
         (!mukhi || p.mukhi === mukhi) &&
         (!origin || p.origin === origin) &&
-        (!inStock || p.stock) &&
+        (!inStock || isInStock(p)) &&
         (!q || p.name.includes(q))
     );
     if (sort === 'name') r = [...r].sort((a, b) => a.name.localeCompare(b.name, 'bn'));

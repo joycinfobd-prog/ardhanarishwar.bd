@@ -49,6 +49,7 @@ nav.main a:hover{background:rgba(217,164,65,.18);color:var(--gold2)}
 .btn-ghost:hover{background:rgba(255,255,255,.16)}
 .btn-navy{background:var(--navy);color:var(--gold2)}
 .btn-line{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn-disabled{background:#e8e2d5;color:#8a8172;cursor:not-allowed;box-shadow:none}
 .header-cta{flex:none;padding:10px 20px;font-size:15.5px}
 .burger{display:none;margin-left:auto;background:rgba(255,255,255,.08);border:1.5px solid rgba(236,202,122,.5);color:var(--gold2);border-radius:10px;width:44px;height:44px;font-size:20px;line-height:1}
 .mobile-menu{display:none;flex-direction:column;padding:6px 0 14px;gap:2px}

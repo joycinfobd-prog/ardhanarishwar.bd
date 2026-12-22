@@ -28,7 +28,8 @@ model Product {
   size         String    @default("")
   price        Int?
   comparePrice Int?
-  stock        Boolean   @default(true)
+  stock        Boolean   @default(true) // derived from stockQty (stockQty !== 0), kept in sync
+  stockQty     Int       @default(-1) // -1 = quantity not set (no limit), 0 = out of stock, >0 = pieces left
   featured     Boolean   @default(false)
   imageUrl     String    @default("")
   description  String    @default("")

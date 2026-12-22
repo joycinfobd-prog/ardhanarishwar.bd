@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getProducts, getProductBySlug, getSettings, orderLink, priceText } from '../../../lib/data';
+import { getProducts, getProductBySlug, getSettings, orderLink, priceText, isInStock, stockLabel } from '../../../lib/data';
 import { Header, Footer, ProductCard, PriceBlock } from '../../../components/ui';
 import OrderForm from '../../../components/OrderForm';
 import { PixelViewContent } from '../../../components/MetaPixel';
@@ -48,7 +48,7 @@ export default async function ProductPage({ params }) {
             </div>
             <div className="pd-info">
               <div className="pd-badges">
-                <span className="pill stock">{p.stock ? '● স্টকে আছে' : '● স্টক শেষ'}</span>
+                <span className="pill stock" style={isInStock(p) ? undefined : { background: '#fdecea', color: '#c0392b' }}>{stockLabel(p)}</span>
                 {p.origin && <span className="pill origin">উৎস: {p.origin}</span>}
               </div>
               <h1>{p.name}</h1>
@@ -100,18 +100,29 @@ export default async function ProductPage({ params }) {
               )}
               <div className="order-box">
                 <h3>অর্ডার করুন</h3>
-                <p>{p.price ? 'অর্ডার করতে ইনবক্স করুন অথবা নিচের ফর্মটি পূরণ করুন। ডেলিভারি চার্জ ইনবক্সে জানিয়ে দেওয়া হবে।' : 'ইনবক্সে পণ্যের নাম লিখলেই দাম ও ডেলিভারির বিস্তারিত জানিয়ে দেওয়া হবে।'}</p>
-                <div className="row">
-                  <a className="btn btn-orange" href={orderLink(settings, p.name, p.price)} target="_blank" rel="noreferrer">
-                    {settings.whatsapp ? 'WhatsApp-এ অর্ডার করুন' : 'Messenger-এ অর্ডার করুন'}
-                  </a>
-                </div>
+                {isInStock(p) ? (
+                  <>
+                    <p>{p.price ? 'অর্ডার করতে ইনবক্স করুন অথবা নিচের ফর্মটি পূরণ করুন। ডেলিভারি চার্জ ইনবক্সে জানিয়ে দেওয়া হবে।' : 'ইনবক্সে পণ্যের নাম লিখলেই দাম ও ডেলিভারির বিস্তারিত জানিয়ে দেওয়া হবে।'}</p>
+                    <div className="row">
+                      <a className="btn btn-orange" href={orderLink(settings, p.name, p.price)} target="_blank" rel="noreferrer">
+                        {settings.whatsapp ? 'WhatsApp-এ অর্ডার করুন' : 'Messenger-এ অর্ডার করুন'}
+                      </a>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <p>দুঃখিত, এই পণ্যটির স্টক শেষ হয়ে গেছে। আবার এলে ইনবক্সে জানিয়ে দেওয়া হবে — চাইলে ইনবক্সে খোঁজ নিতে পারেন।</p>
+                    <div className="row">
+                      <span className="btn btn-disabled" aria-disabled="true">স্টক শেষ</span>
+                    </div>
+                  </>
+                )}
                 <div className="assure">
                   <span>ক্যাশ অন ডেলিভারি</span>
                   <span>{settings.deliveryText}</span>
                 </div>
               </div>
-              <OrderForm product={p} />
+              {isInStock(p) ? <OrderForm product={p} /> : null}
             </div>
           </div>
         </div>

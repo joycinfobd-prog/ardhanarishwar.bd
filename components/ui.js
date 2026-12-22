@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { LOGO_SRC } from '../lib/logo';
-import { orderLink, priceText, formatPrice, discountPercent } from '../lib/format';
+import { orderLink, priceText, formatPrice, discountPercent, isInStock, cardStockLabel } from '../lib/format';
 import MetaPixel from './MetaPixel';
 
 export function Header({ settings }) {
@@ -169,19 +169,23 @@ export function ProductCard({ p, settings }) {
             </span>
           ))}
         </div>
-        {p.stock ? (
-          <span className="stock">● স্টকে আছে</span>
+        {cardStockLabel(p) ? (
+          <span className="stock" style={{ color: isInStock(p) ? '#d35400' : '#c0392b' }}>{cardStockLabel(p)}</span>
         ) : (
-          <span className="stock" style={{ color: '#c0392b' }}>● স্টক শেষ</span>
+          <span className="stock" aria-hidden="true" style={{ visibility: 'hidden' }}>● স্টকে আছে</span>
         )}
         <PriceBlock p={p} />
         <div className="actions">
           <Link className="btn btn-line" href={`/product/${p.slug}`}>
             বিস্তারিত
           </Link>
-          <a className="btn btn-orange" href={orderLink(settings, p.name, p.price)} target="_blank" rel="noreferrer">
-            {settings.whatsapp ? 'WhatsApp-এ অর্ডার' : 'ইনবক্সে অর্ডার'}
-          </a>
+          {isInStock(p) ? (
+            <a className="btn btn-orange" href={orderLink(settings, p.name, p.price)} target="_blank" rel="noreferrer">
+              {settings.whatsapp ? 'WhatsApp-এ অর্ডার' : 'ইনবক্সে অর্ডার'}
+            </a>
+          ) : (
+            <span className="btn btn-disabled" aria-disabled="true">স্টক শেষ</span>
+          )}
         </div>
       </div>
     </article>

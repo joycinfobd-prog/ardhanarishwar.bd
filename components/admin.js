@@ -36,7 +36,7 @@ export function ProductsList() {
               <td>{p.name}{p.featured ? ' ★' : ''}{!p.active ? ' (বন্ধ)' : ''}</td>
               <td>{p.category?.name || '—'}</td>
               <td>{p.price ? `৳${p.price}${p.comparePrice ? ` (আগের দাম ৳${p.comparePrice})` : ''}` : 'ইনবক্স'}</td>
-              <td>{p.stock ? 'আছে' : 'শেষ'}</td>
+              <td>{p.stockQty === 0 ? 'শেষ' : p.stockQty > 0 ? `${Number(p.stockQty).toLocaleString('bn-BD')}টি` : 'সীমা নেই'}</td>
               <td style={{ whiteSpace: 'nowrap' }}>
                 <Link href={`/admin/products/${p.id}`}>এডিট</Link>{' '}
                 <button onClick={async () => { if (confirm('মুছে ফেলবেন?')) { await api(`/api/admin/products/${p.id}`, 'DELETE'); load(); } }}>মুছুন</button>
@@ -63,13 +63,13 @@ export function ProductForm({ id }) {
   const [cats, setCats] = useState([]);
   const [form, setForm] = useState({
     name: '', slug: '', categoryId: null, mukhi: '', origin: 'নেপাল', size: '', price: '', comparePrice: '',
-    stock: true, featured: false, imageUrl: '', description: '', benefits: '', whoCanUse: '',
+    stockQty: '', featured: false, imageUrl: '', description: '', benefits: '', whoCanUse: '',
     wearingRules: '', deity: '', graha: '', mantra: '', sortOrder: 0, active: true,
   });
   const [msg, setMsg] = useState('');
   useEffect(() => {
     api('/api/admin/categories').then((d) => setCats(Array.isArray(d) ? d : [])).catch(() => {});
-    if (id) api(`/api/admin/products/${id}`).then((p) => setForm({ ...p, price: p.price ?? '', comparePrice: p.comparePrice ?? '' })).catch((e) => setMsg(String(e)));
+    if (id) api(`/api/admin/products/${id}`).then((p) => setForm({ ...p, price: p.price ?? '', comparePrice: p.comparePrice ?? '', stockQty: p.stockQty > 0 || p.stockQty === 0 ? p.stockQty : '' })).catch((e) => setMsg(String(e)));
   }, [id]);
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
 
@@ -92,8 +92,9 @@ export function ProductForm({ id }) {
       price: form.price === '' || form.price === null ? null : Number(form.price),
       comparePrice: form.comparePrice === '' || form.comparePrice === null || form.comparePrice === undefined ? null : Number(form.comparePrice),
       sortOrder: Number(form.sortOrder || 0),
+      stockQty: form.stockQty === '' || form.stockQty === null || form.stockQty === undefined ? -1 : Number(form.stockQty),
     };
-    delete body.id; delete body.category; delete body.createdAt; delete body.updatedAt;
+    delete body.id; delete body.category; delete body.createdAt; delete body.updatedAt; delete body.stock;
     try {
       if (id) await api(`/api/admin/products/${id}`, 'PUT', body);
       else await api('/api/admin/products', 'POST', body);
@@ -124,6 +125,9 @@ export function ProductForm({ id }) {
         <label>আগের দাম / কাটা দাম (টাকা) — ছাড় দেখাতে, খালি রাখলে দেখাবে না
           <input type="number" min="0" value={form.comparePrice} onChange={(e) => set('comparePrice', e.target.value)} />
         </label>
+        <label>স্টক পরিমাণ (কয়টি আছে) — খালি রাখলে সীমা নেই, ০ দিলে স্টক শেষ
+          <input type="number" min="0" value={form.stockQty} onChange={(e) => set('stockQty', e.target.value)} placeholder="যেমন ১০" />
+        </label>
         <label>ক্রম (sort order)<input type="number" value={form.sortOrder} onChange={(e) => set('sortOrder', e.target.value)} /></label>
         <label>ছবি আপলোড (Blob স্টোরেজ থাকলে)<input type="file" accept="image/*" onChange={upload} /></label>
         {form.imageUrl && <img src={resolveImage(form.imageUrl)} alt="" style={{ width: 140, borderRadius: 10 }} />}
@@ -132,7 +136,6 @@ export function ProductForm({ id }) {
             <textarea rows={4} value={form[k] ?? ''} onChange={(e) => set(k, e.target.value)} />
           </label>
         ))}
-        <label><span><input type="checkbox" checked={form.stock} onChange={(e) => set('stock', e.target.checked)} /> স্টকে আছে</span></label>
         <label><span><input type="checkbox" checked={form.featured} onChange={(e) => set('featured', e.target.checked)} /> জনপ্রিয় (হোমে দেখাবে)</span></label>
         <label><span><input type="checkbox" checked={form.active} onChange={(e) => set('active', e.target.checked)} /> ওয়েবসাইটে চালু</span></label>
         <button className="btn btn-orange">সেভ করুন</button>

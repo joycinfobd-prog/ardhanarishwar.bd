@@ -1,9 +1,12 @@
 'use client';
 import { useRef, useState } from 'react';
 import { pixelTrack, productParams } from '../lib/pixel';
+import { stockQtyOf } from '../lib/format';
 
 export default function OrderForm({ product }) {
   const [state, setState] = useState('');
+  const [errMsg, setErrMsg] = useState('');
+  const qtyLeft = stockQtyOf(product);
   const checkoutStarted = useRef(false);
   function startCheckout() {
     if (checkoutStarted.current) return;
@@ -29,6 +32,10 @@ export default function OrderForm({ product }) {
         productName: product.name,
       }),
     });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      setErrMsg(data.error && data.error !== 'Invalid' ? data.error : '');
+    }
     setState(res.ok ? 'ok' : 'err');
     if (res.ok) {
       // COD order placed: Purchase when price known, otherwise Lead.
@@ -49,14 +56,14 @@ export default function OrderForm({ product }) {
       <textarea name="address" required placeholder="সম্পূর্ণ ঠিকানা" rows={2} />
       <label>
         পরিমাণ
-        <input name="quantity" type="number" min="1" max="100" defaultValue="1" />
+        <input name="quantity" type="number" min="1" max={qtyLeft > 0 ? Math.min(qtyLeft, 100) : 100} defaultValue="1" />
       </label>
       <input name="note" placeholder="বিশেষ নির্দেশনা (যদি থাকে)" />
       <button className="btn btn-orange" disabled={state === 'sending'}>
         {state === 'sending' ? 'পাঠানো হচ্ছে…' : 'অর্ডার করুন'}
       </button>
       {state === 'ok' && <div className="ok">ধন্যবাদ! আপনার অর্ডার পৌঁছেছে, আমরা শীঘ্রই ফোনে যোগাযোগ করব।</div>}
-      {state === 'err' && <div className="err">দুঃখিত, অর্ডার পাঠানো যায়নি। ইনবক্সে মেসেজ করুন।</div>}
+      {state === 'err' && <div className="err">{errMsg || 'দুঃখিত, অর্ডার পাঠানো যায়নি। ইনবক্সে মেসেজ করুন।'}</div>}
     </form>
   );
 }
