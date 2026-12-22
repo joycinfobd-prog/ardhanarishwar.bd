@@ -76,7 +76,7 @@ export default function AdminInstallPrompt() {
 
   return (
     <div className="admin-install" role="dialog" aria-label="অ্যাডমিন অ্যাপ ইনস্টল করুন">
-      <img src="/admin-icon/192" alt="" width="44" height="44" />
+      <img src="/admin-icon/192v2" alt="" width="44" height="44" />
       <div className="admin-install-text">
         <b>অ্যাডমিন অ্যাপ ইনস্টল করুন</b>
         <span>

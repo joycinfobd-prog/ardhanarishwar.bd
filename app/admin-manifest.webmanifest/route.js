@@ -13,10 +13,10 @@ export function GET() {
     background_color: '#071a33',
     theme_color: '#071a33',
     icons: [
-      { src: '/admin-icon/192', sizes: '192x192', type: 'image/png', purpose: 'any' },
-      { src: '/admin-icon/512', sizes: '512x512', type: 'image/png', purpose: 'any' },
-      { src: '/admin-icon/192-maskable', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
-      { src: '/admin-icon/512-maskable', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      { src: '/admin-icon/192v2', sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: '/admin-icon/512v2', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: '/admin-icon/192-maskable-v2', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+      { src: '/admin-icon/512-maskable-v2', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
     ],
   };
   return new Response(JSON.stringify(manifest), {

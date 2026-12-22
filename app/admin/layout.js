@@ -12,7 +12,7 @@ export const metadata = {
     title: 'অ্যাডমিন',
     statusBarStyle: 'black-translucent',
   },
-  icons: { apple: '/admin-icon/192' },
+  icons: { apple: '/admin-icon/192v2' },
 };
 
 export const viewport = { themeColor: '#071a33' };
