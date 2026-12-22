@@ -9,7 +9,8 @@ const api = async (url, method = 'GET', body) => {
     headers: { 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined,
   });
-  const data = await res.json().catch(() => ({}));
+  const data = await res.json().catch(() => null);
+  if (data === null) throw new Error('সেশন শেষ হয়ে গেছে — আবার লগইন করুন');
   if (!res.ok) throw new Error(data.error ? JSON.stringify(data.error) : 'Error');
   return data;
 };
@@ -17,8 +18,8 @@ const api = async (url, method = 'GET', body) => {
 export function ProductsList() {
   const [rows, setRows] = useState(null);
   const [err, setErr] = useState('');
-  const load = () => api('/api/admin/products').then(setRows).catch((e) => setErr(String(e)));
-  useEffect(load, []);
+  const load = () => api('/api/admin/products').then((d) => setRows(Array.isArray(d) ? d : [])).catch((e) => setErr(String(e)));
+  useEffect(() => { load(); }, []);
   if (err) return <div className="err">ডেটাবেস যুক্ত হয়নি বা ত্রুটি: {err}</div>;
   if (!rows) return <p>লোড হচ্ছে…</p>;
   return (
@@ -66,7 +67,7 @@ export function ProductForm({ id }) {
   });
   const [msg, setMsg] = useState('');
   useEffect(() => {
-    api('/api/admin/categories').then(setCats).catch(() => {});
+    api('/api/admin/categories').then((d) => setCats(Array.isArray(d) ? d : [])).catch(() => {});
     if (id) api(`/api/admin/products/${id}`).then((p) => setForm({ ...p, price: p.price ?? '', comparePrice: p.comparePrice ?? '' })).catch((e) => setMsg(String(e)));
   }, [id]);
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
@@ -143,8 +144,8 @@ export function CategoriesAdmin() {
   const [rows, setRows] = useState([]);
   const [form, setForm] = useState({ name: '', slug: '', sortOrder: 0 });
   const [msg, setMsg] = useState('');
-  const load = () => api('/api/admin/categories').then(setRows).catch((e) => setMsg(String(e)));
-  useEffect(load, []);
+  const load = () => api('/api/admin/categories').then((d) => setRows(Array.isArray(d) ? d : [])).catch((e) => setMsg(String(e)));
+  useEffect(() => { load(); }, []);
   return (
     <>
       <h1>ক্যাটাগরি</h1>
@@ -175,8 +176,8 @@ const STATUS = { new: 'নতুন', confirmed: 'নিশ্চিত', delive
 
 export function OrdersAdmin() {
   const [rows, setRows] = useState(null);
-  const load = () => api('/api/admin/orders').then(setRows).catch(() => setRows([]));
-  useEffect(load, []);
+  const load = () => api('/api/admin/orders').then((d) => setRows(Array.isArray(d) ? d : [])).catch(() => setRows([]));
+  useEffect(() => { load(); }, []);
   if (!rows) return <p>লোড হচ্ছে…</p>;
   return (
     <>
